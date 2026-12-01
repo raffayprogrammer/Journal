@@ -13,6 +13,8 @@ const ENTRY_TF = ['15m', '5m', '1m'];
 const EXITS = ['TP', 'SL', 'BE', 'MANUAL', 'TIME'];
 const LIQ = ['EQH', 'EQL', 'PDH', 'PDL', 'SESSION_H', 'SESSION_L'];
 const OUTCOMES = ['WIN', 'LOSS', 'BE', 'OPEN'];
+const R_PLANNED_OPTS = ['1', '1.5', '2', '2.5', '3', '4', '5', '6', '8', '10'];
+const R_REALIZED_OPTS = ['-1', '-0.75', '-0.5', '-0.25', '0', '0.25', '0.5', '0.75', '1', '1.5', '2', '2.5', '3', '4', '5', '6', '8', '10'];
 
 export default function NewTrade() {
   const router = useRouter();
@@ -120,8 +122,18 @@ export default function NewTrade() {
         <Field label="Stop"><input className="input" type="number" step="0.01" value={form.stop_price} onChange={e => set('stop_price', e.target.value)} /></Field>
         <Field label="Target"><input className="input" type="number" step="0.01" value={form.target_price} onChange={e => set('target_price', e.target.value)} /></Field>
         <Field label="Exit"><input className="input" type="number" step="0.01" value={form.exit_price} onChange={e => set('exit_price', e.target.value)} /></Field>
-        <Field label="R planned (auto if blank)"><input className="input" type="number" step="0.01" value={form.r_planned} onChange={e => set('r_planned', e.target.value)} /></Field>
-        <Field label="R realized (auto if blank)"><input className="input" type="number" step="0.01" value={form.r_realized} onChange={e => set('r_realized', e.target.value)} /></Field>
+        <Field label="R:R planned">
+          <select className="input" value={form.r_planned} onChange={e => set('r_planned', e.target.value)}>
+            <option value="">— pick —</option>
+            {R_PLANNED_OPTS.map(o => <option key={o} value={o}>{o}R</option>)}
+          </select>
+        </Field>
+        <Field label="R:R realized">
+          <select className="input" value={form.r_realized} onChange={e => set('r_realized', e.target.value)}>
+            <option value="">— pick —</option>
+            {R_REALIZED_OPTS.map(o => <option key={o} value={o}>{Number(o) > 0 ? '+' : ''}{o}R</option>)}
+          </select>
+        </Field>
         <Field label="Exit reason"><Select value={form.exit_reason} opts={EXITS} onChange={v => set('exit_reason', v)} /></Field>
         <Field label="Outcome"><Select value={form.outcome} opts={OUTCOMES} onChange={v => set('outcome', v)} /></Field>
       </section>

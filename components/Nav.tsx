@@ -1,12 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, PlusCircle, BarChart3, LineChart, Sparkles } from 'lucide-react';
+import { BookOpen, PlusCircle, BarChart3, LineChart, Sparkles, Calendar } from 'lucide-react';
 
 const links = [
   { href: '/', label: 'Home', icon: BarChart3 },
   { href: '/trades/new', label: 'Log Trade', icon: PlusCircle },
   { href: '/trades', label: 'Journal', icon: BookOpen },
+  { href: '/calendar', label: 'Calendar', icon: Calendar },
   { href: '/stats', label: 'Stats', icon: LineChart },
   { href: '/insights', label: 'Insights', icon: Sparkles },
   { href: '/whatif', label: 'What-If', icon: Sparkles }
