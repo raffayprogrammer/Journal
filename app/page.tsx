@@ -11,12 +11,9 @@ import { format } from 'date-fns';
 export default function Home() {
   const [trades, setTrades] = useState<Trade[]>([]);
   const [loading, setLoading] = useState(true);
-  const [email, setEmail] = useState('');
 
   useEffect(() => {
-    const sb = supabaseClient();
-    sb.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? ''));
-    sb.from('trades').select('*').order('traded_at', { ascending: false }).then(({ data }) => {
+    supabaseClient().from('trades').select('*').order('traded_at', { ascending: false }).then(({ data }) => {
       setTrades(data ?? []);
       setLoading(false);
     });
@@ -35,10 +32,7 @@ export default function Home() {
   return (
     <div className="space-y-5">
       <header className="flex items-center justify-between flex-wrap gap-2">
-        <div>
-          <h1 className="text-xl font-semibold">Welcome back</h1>
-          <p className="text-sm text-muted">{email}</p>
-        </div>
+        <h1 className="text-xl font-semibold">Welcome back</h1>
         <Link href="/trades/new" className="btn btn-primary">+ Log new trade</Link>
       </header>
 

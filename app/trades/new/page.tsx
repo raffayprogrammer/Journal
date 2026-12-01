@@ -51,13 +51,9 @@ export default function NewTrade() {
     e.preventDefault();
     setSaving(true); setErr('');
     const sb = supabaseClient();
-    const { data: userData } = await sb.auth.getUser();
-    const uid = userData.user?.id;
-    if (!uid) { setErr('Not signed in'); setSaving(false); return; }
 
     const payload = {
       ...form,
-      user_id: uid,
       traded_at: new Date(form.traded_at).toISOString(),
       entry_price: numOrNull(form.entry_price),
       stop_price: numOrNull(form.stop_price),
@@ -75,10 +71,10 @@ export default function NewTrade() {
       const file = images[slot];
       if (!file) continue;
       const ext = (file.name.split('.').pop() || 'png').toLowerCase();
-      const path = `${uid}/${trade.id}/${slot}.${ext}`;
+      const path = `trades/${trade.id}/${slot}.${ext}`;
       const up = await sb.storage.from('charts').upload(path, file, { upsert: true, contentType: file.type });
       if (up.error) { setErr(up.error.message); setSaving(false); return; }
-      await sb.from('trade_images').insert({ trade_id: trade.id, user_id: uid, slot, storage_path: path });
+      await sb.from('trade_images').insert({ trade_id: trade.id, slot, storage_path: path });
     }
 
     router.push(`/trades/${trade.id}`);

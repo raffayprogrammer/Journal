@@ -1,8 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { supabaseClient } from '@/lib/supabase';
-import { BookOpen, PlusCircle, BarChart3, LineChart, Sparkles, LogOut } from 'lucide-react';
+import { BookOpen, PlusCircle, BarChart3, LineChart, Sparkles } from 'lucide-react';
 
 const links = [
   { href: '/', label: 'Home', icon: BarChart3 },
@@ -15,10 +14,6 @@ const links = [
 
 export default function Nav() {
   const pathname = usePathname();
-  async function logout() {
-    await supabaseClient().auth.signOut();
-    location.href = '/';
-  }
   return (
     <nav className="border-b border-border bg-panel/60 backdrop-blur sticky top-0 z-40">
       <div className="mx-auto max-w-6xl flex items-center gap-1 overflow-x-auto px-3 py-2">
@@ -32,9 +27,6 @@ export default function Nav() {
             </Link>
           );
         })}
-        <button onClick={logout} className="ml-auto flex items-center gap-1 text-xs text-muted hover:text-white">
-          <LogOut size={14} /> Sign out
-        </button>
       </div>
     </nav>
   );
