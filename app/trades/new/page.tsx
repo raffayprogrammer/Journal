@@ -52,7 +52,9 @@ export default function NewTrade() {
     tf_15m_psp: false,
     gap_continuation: false,
     fvg_present: false,
-    displacement: false
+    displacement: false,
+    new_hour_open: false,
+    within_4h_open: false
   });
 
   function set<K extends string>(k: K, v: any) { setForm((f: any) => ({ ...f, [k]: v })); }
@@ -189,6 +191,14 @@ export default function NewTrade() {
             <Chip label="Gap continuation" on={form.gap_continuation} onClick={() => set('gap_continuation', !form.gap_continuation)} />
             <Chip label="FVG in play" on={form.fvg_present} onClick={() => set('fvg_present', !form.fvg_present)} />
             <Chip label="Displacement" on={form.displacement} onClick={() => set('displacement', !form.displacement)} />
+          </div>
+        </div>
+
+        <div>
+          <div className="label">Timing</div>
+          <div className="flex flex-wrap gap-2">
+            <Chip label="New Hour Open (NHO)" on={form.new_hour_open} onClick={() => set('new_hour_open', !form.new_hour_open)} />
+            <Chip label="Within 4H candle open" on={form.within_4h_open} onClick={() => set('within_4h_open', !form.within_4h_open)} />
           </div>
         </div>
       </section>

@@ -43,6 +43,8 @@ export interface Trade {
   gap_continuation: boolean;
   fvg_present: boolean;
   displacement: boolean;
+  new_hour_open: boolean;
+  within_4h_open: boolean;
   created_at: string;
   updated_at: string;
 }

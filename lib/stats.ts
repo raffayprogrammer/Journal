@@ -82,6 +82,8 @@ export function edgeRanking(trades: Trade[]): TagEdge[] {
     { key: 'Gap continuation', match: t => !!t.gap_continuation },
     { key: 'FVG in play', match: t => !!t.fvg_present },
     { key: 'Displacement candle', match: t => !!t.displacement },
+    { key: 'New Hour Open (NHO)', match: t => !!t.new_hour_open },
+    { key: 'Within 4H candle open', match: t => !!t.within_4h_open },
     { key: 'SMT divergence present', match: t => t.smt_divergence },
     { key: 'Killzone hit', match: t => t.killzone_hit },
     { key: 'Liquidity swept before entry', match: t => t.liquidity_swept },

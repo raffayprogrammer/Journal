@@ -22,6 +22,8 @@ interface Filters {
   gap_continuation: Tri;
   fvg_present: Tri;
   displacement: Tri;
+  new_hour_open: Tri;
+  within_4h_open: Tri;
   minConf: number;
 }
 
@@ -31,6 +33,7 @@ const INIT: Filters = {
   tf_4h_key_level: 'any', tf_4h_psp: 'any',
   tf_1h_psp: 'any', tf_30m_psp: 'any', tf_15m_psp: 'any',
   gap_continuation: 'any', fvg_present: 'any', displacement: 'any',
+  new_hour_open: 'any', within_4h_open: 'any',
   minConf: 1
 };
 
@@ -63,6 +66,8 @@ export default function WhatIfPage() {
     if (!triMatch(f.gap_continuation, !!t.gap_continuation)) return false;
     if (!triMatch(f.fvg_present, !!t.fvg_present)) return false;
     if (!triMatch(f.displacement, !!t.displacement)) return false;
+    if (!triMatch(f.new_hour_open, !!t.new_hour_open)) return false;
+    if (!triMatch(f.within_4h_open, !!t.within_4h_open)) return false;
     if ((t.confidence ?? 0) < f.minConf) return false;
     return true;
   }), [trades, f]);
@@ -95,6 +100,8 @@ export default function WhatIfPage() {
         <TriGroup label="Gap continuation" value={f.gap_continuation} onChange={v => setF({ ...f, gap_continuation: v })} />
         <TriGroup label="FVG in play" value={f.fvg_present} onChange={v => setF({ ...f, fvg_present: v })} />
         <TriGroup label="Displacement" value={f.displacement} onChange={v => setF({ ...f, displacement: v })} />
+        <TriGroup label="New Hour Open" value={f.new_hour_open} onChange={v => setF({ ...f, new_hour_open: v })} />
+        <TriGroup label="Within 4H candle open" value={f.within_4h_open} onChange={v => setF({ ...f, within_4h_open: v })} />
         <div>
           <label className="label">Min confidence: {f.minConf}</label>
           <input type="range" min={1} max={5} value={f.minConf} onChange={e => setF({ ...f, minConf: Number(e.target.value) })} className="w-full" />

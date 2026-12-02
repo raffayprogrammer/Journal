@@ -85,7 +85,9 @@ export default function TradeDetail() {
             ['15m PSP', trade.tf_15m_psp],
             ['Gap continuation', trade.gap_continuation],
             ['FVG', trade.fvg_present],
-            ['Displacement', trade.displacement]
+            ['Displacement', trade.displacement],
+            ['New Hour Open', trade.new_hour_open],
+            ['Within 4H open', trade.within_4h_open]
           ].map(([label, on]) => (
             <span key={label as string} className={`tag ${on ? 'bg-accent text-black border-accent' : 'text-muted'}`}>
               {on ? '✓ ' : '—  '}{label as string}
