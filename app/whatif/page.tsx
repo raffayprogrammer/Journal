@@ -6,18 +6,32 @@ import { summarize } from '@/lib/stats';
 import StatCard from '@/components/StatCard';
 import EquityCurve from '@/components/EquityCurve';
 
+type Tri = 'any' | 'yes' | 'no';
 interface Filters {
   sequence: string[];
   session: string[];
   direction: string[];
-  smt: 'any' | 'yes' | 'no';
-  killzone: 'any' | 'yes' | 'no';
-  liquidity: 'any' | 'yes' | 'no';
+  smt: Tri;
+  killzone: Tri;
+  liquidity: Tri;
+  tf_4h_key_level: Tri;
+  tf_4h_psp: Tri;
+  tf_1h_psp: Tri;
+  tf_30m_psp: Tri;
+  tf_15m_psp: Tri;
+  gap_continuation: Tri;
+  fvg_present: Tri;
+  displacement: Tri;
   minConf: number;
 }
 
 const INIT: Filters = {
-  sequence: [], session: [], direction: [], smt: 'any', killzone: 'any', liquidity: 'any', minConf: 1
+  sequence: [], session: [], direction: [],
+  smt: 'any', killzone: 'any', liquidity: 'any',
+  tf_4h_key_level: 'any', tf_4h_psp: 'any',
+  tf_1h_psp: 'any', tf_30m_psp: 'any', tf_15m_psp: 'any',
+  gap_continuation: 'any', fvg_present: 'any', displacement: 'any',
+  minConf: 1
 };
 
 export default function WhatIfPage() {
@@ -32,16 +46,23 @@ export default function WhatIfPage() {
     });
   }, []);
 
+  const triMatch = (tri: Tri, val: boolean) => tri === 'any' || (tri === 'yes' ? val : !val);
+
   const filtered = useMemo(() => trades.filter(t => {
     if (f.sequence.length && !f.sequence.includes(t.sequence_type)) return false;
     if (f.session.length && !f.session.includes(t.session)) return false;
     if (f.direction.length && !f.direction.includes(t.direction)) return false;
-    if (f.smt === 'yes' && !t.smt_divergence) return false;
-    if (f.smt === 'no' && t.smt_divergence) return false;
-    if (f.killzone === 'yes' && !t.killzone_hit) return false;
-    if (f.killzone === 'no' && t.killzone_hit) return false;
-    if (f.liquidity === 'yes' && !t.liquidity_swept) return false;
-    if (f.liquidity === 'no' && t.liquidity_swept) return false;
+    if (!triMatch(f.smt, t.smt_divergence)) return false;
+    if (!triMatch(f.killzone, t.killzone_hit)) return false;
+    if (!triMatch(f.liquidity, t.liquidity_swept)) return false;
+    if (!triMatch(f.tf_4h_key_level, !!t.tf_4h_key_level)) return false;
+    if (!triMatch(f.tf_4h_psp, !!t.tf_4h_psp)) return false;
+    if (!triMatch(f.tf_1h_psp, !!t.tf_1h_psp)) return false;
+    if (!triMatch(f.tf_30m_psp, !!t.tf_30m_psp)) return false;
+    if (!triMatch(f.tf_15m_psp, !!t.tf_15m_psp)) return false;
+    if (!triMatch(f.gap_continuation, !!t.gap_continuation)) return false;
+    if (!triMatch(f.fvg_present, !!t.fvg_present)) return false;
+    if (!triMatch(f.displacement, !!t.displacement)) return false;
     if ((t.confidence ?? 0) < f.minConf) return false;
     return true;
   }), [trades, f]);
@@ -66,6 +87,14 @@ export default function WhatIfPage() {
         <TriGroup label="SMT divergence" value={f.smt} onChange={v => setF({ ...f, smt: v })} />
         <TriGroup label="Killzone hit" value={f.killzone} onChange={v => setF({ ...f, killzone: v })} />
         <TriGroup label="Liquidity swept" value={f.liquidity} onChange={v => setF({ ...f, liquidity: v })} />
+        <TriGroup label="4H inside key level" value={f.tf_4h_key_level} onChange={v => setF({ ...f, tf_4h_key_level: v })} />
+        <TriGroup label="4H PSP" value={f.tf_4h_psp} onChange={v => setF({ ...f, tf_4h_psp: v })} />
+        <TriGroup label="1H PSP" value={f.tf_1h_psp} onChange={v => setF({ ...f, tf_1h_psp: v })} />
+        <TriGroup label="30m PSP" value={f.tf_30m_psp} onChange={v => setF({ ...f, tf_30m_psp: v })} />
+        <TriGroup label="15m PSP" value={f.tf_15m_psp} onChange={v => setF({ ...f, tf_15m_psp: v })} />
+        <TriGroup label="Gap continuation" value={f.gap_continuation} onChange={v => setF({ ...f, gap_continuation: v })} />
+        <TriGroup label="FVG in play" value={f.fvg_present} onChange={v => setF({ ...f, fvg_present: v })} />
+        <TriGroup label="Displacement" value={f.displacement} onChange={v => setF({ ...f, displacement: v })} />
         <div>
           <label className="label">Min confidence: {f.minConf}</label>
           <input type="range" min={1} max={5} value={f.minConf} onChange={e => setF({ ...f, minConf: Number(e.target.value) })} className="w-full" />
@@ -100,7 +129,7 @@ function ChipGroup({ label, opts, value, onChange }: { label: string; opts: stri
   );
 }
 
-function TriGroup({ label, value, onChange }: { label: string; value: 'any' | 'yes' | 'no'; onChange: (v: 'any' | 'yes' | 'no') => void }) {
+function TriGroup({ label, value, onChange }: { label: string; value: Tri; onChange: (v: Tri) => void }) {
   return (
     <div>
       <div className="label">{label}</div>

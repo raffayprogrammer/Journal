@@ -35,6 +35,14 @@ export interface Trade {
   outcome: Outcome | null;
   confidence: number | null;
   notes: string;
+  tf_4h_key_level: boolean;
+  tf_4h_psp: boolean;
+  tf_1h_psp: boolean;
+  tf_30m_psp: boolean;
+  tf_15m_psp: boolean;
+  gap_continuation: boolean;
+  fvg_present: boolean;
+  displacement: boolean;
   created_at: string;
   updated_at: string;
 }

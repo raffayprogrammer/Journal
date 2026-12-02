@@ -44,7 +44,15 @@ export default function NewTrade() {
     r_realized: '',
     outcome: 'OPEN',
     confidence: 3,
-    notes: ''
+    notes: '',
+    tf_4h_key_level: false,
+    tf_4h_psp: false,
+    tf_1h_psp: false,
+    tf_30m_psp: false,
+    tf_15m_psp: false,
+    gap_continuation: false,
+    fvg_present: false,
+    displacement: false
   });
 
   function set<K extends string>(k: K, v: any) { setForm((f: any) => ({ ...f, [k]: v })); }
@@ -154,6 +162,37 @@ export default function NewTrade() {
         <Field label="Liquidity type"><Select value={form.liquidity_type} opts={LIQ} onChange={v => set('liquidity_type', v)} /></Field>
       </section>
 
+      <section className="card space-y-3">
+        <h2 className="font-semibold">GXT confluences — what was present?</h2>
+        <p className="text-xs text-muted">Tap every condition you saw. These drive the Insights edge ranking.</p>
+
+        <div>
+          <div className="label">4H context</div>
+          <div className="flex flex-wrap gap-2">
+            <Chip label="Inside key level" on={form.tf_4h_key_level} onClick={() => set('tf_4h_key_level', !form.tf_4h_key_level)} />
+            <Chip label="4H PSP" on={form.tf_4h_psp} onClick={() => set('tf_4h_psp', !form.tf_4h_psp)} />
+          </div>
+        </div>
+
+        <div>
+          <div className="label">Lower TF PSPs</div>
+          <div className="flex flex-wrap gap-2">
+            <Chip label="1H PSP" on={form.tf_1h_psp} onClick={() => set('tf_1h_psp', !form.tf_1h_psp)} />
+            <Chip label="30m PSP" on={form.tf_30m_psp} onClick={() => set('tf_30m_psp', !form.tf_30m_psp)} />
+            <Chip label="15m PSP" on={form.tf_15m_psp} onClick={() => set('tf_15m_psp', !form.tf_15m_psp)} />
+          </div>
+        </div>
+
+        <div>
+          <div className="label">Setup type</div>
+          <div className="flex flex-wrap gap-2">
+            <Chip label="Gap continuation" on={form.gap_continuation} onClick={() => set('gap_continuation', !form.gap_continuation)} />
+            <Chip label="FVG in play" on={form.fvg_present} onClick={() => set('fvg_present', !form.fvg_present)} />
+            <Chip label="Displacement" on={form.displacement} onClick={() => set('displacement', !form.displacement)} />
+          </div>
+        </div>
+      </section>
+
       <section className="card space-y-2">
         <label className="label">Notes (markdown)</label>
         <textarea rows={6} className="input font-mono" value={form.notes} onChange={e => set('notes', e.target.value)}
@@ -183,6 +222,14 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
     <button type="button" onClick={() => onChange(!checked)}
       className={`rounded-lg px-3 py-2 text-sm border ${checked ? 'bg-accent text-black border-accent' : 'bg-panel border-border text-muted'}`}>
       {checked ? 'Yes' : 'No'}
+    </button>
+  );
+}
+function Chip({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick}
+      className={`tag ${on ? 'bg-accent text-black border-accent' : ''}`}>
+      {on ? '✓ ' : ''}{label}
     </button>
   );
 }

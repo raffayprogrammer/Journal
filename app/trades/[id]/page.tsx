@@ -74,6 +74,26 @@ export default function TradeDetail() {
         <KV k="Liquidity swept" v={trade.liquidity_swept ? `Yes (${trade.liquidity_type})` : 'No'} />
       </section>
 
+      <section className="card">
+        <div className="kpi-lbl mb-2">GXT confluences</div>
+        <div className="flex flex-wrap gap-2">
+          {[
+            ['4H key level', trade.tf_4h_key_level],
+            ['4H PSP', trade.tf_4h_psp],
+            ['1H PSP', trade.tf_1h_psp],
+            ['30m PSP', trade.tf_30m_psp],
+            ['15m PSP', trade.tf_15m_psp],
+            ['Gap continuation', trade.gap_continuation],
+            ['FVG', trade.fvg_present],
+            ['Displacement', trade.displacement]
+          ].map(([label, on]) => (
+            <span key={label as string} className={`tag ${on ? 'bg-accent text-black border-accent' : 'text-muted'}`}>
+              {on ? '✓ ' : '—  '}{label as string}
+            </span>
+          ))}
+        </div>
+      </section>
+
       <section className="space-y-3">
         <h2 className="font-semibold">Chart stack</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">

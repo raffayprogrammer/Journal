@@ -74,6 +74,14 @@ export interface TagEdge {
 export function edgeRanking(trades: Trade[]): TagEdge[] {
   const closed = trades.filter(t => t.outcome === 'WIN' || t.outcome === 'LOSS');
   const tags: { key: string; match: (t: Trade) => boolean }[] = [
+    { key: '4H inside key level', match: t => !!t.tf_4h_key_level },
+    { key: '4H PSP present', match: t => !!t.tf_4h_psp },
+    { key: '1H PSP present', match: t => !!t.tf_1h_psp },
+    { key: '30m PSP present', match: t => !!t.tf_30m_psp },
+    { key: '15m PSP present', match: t => !!t.tf_15m_psp },
+    { key: 'Gap continuation', match: t => !!t.gap_continuation },
+    { key: 'FVG in play', match: t => !!t.fvg_present },
+    { key: 'Displacement candle', match: t => !!t.displacement },
     { key: 'SMT divergence present', match: t => t.smt_divergence },
     { key: 'Killzone hit', match: t => t.killzone_hit },
     { key: 'Liquidity swept before entry', match: t => t.liquidity_swept },
